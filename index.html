@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sister Quest ✨ Road to One Million</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #FFB8A0; --coral: #FF7A6B; --sunset: #FFC857; --lilac: #C8A8E9;
+    --grape: #5B3A8E; --plum: #2D1B47; --cream: #FFF6E9; --mint: #9BE0C0;
+    --sky: #A8D8FF; --pink: #FF9EC3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 20% 10%, #FFD9C2 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, #FFB6D9 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, #C8B6FF 0%, transparent 60%),
+      linear-gradient(160deg, #FFF1E6 0%, #FFD6E8 50%, #E0D4FF 100%);
+    background-attachment: fixed;
+    min-height: 100vh; color: var(--plum); padding: 16px; padding-bottom: 120px;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 30%, rgba(255,255,255,.6) 0, transparent 2px),
+      radial-gradient(circle at 80% 60%, rgba(255,255,255,.5) 0, transparent 2px),
+      radial-gradient(circle at 30% 80%, rgba(255,255,255,.6) 0, transparent 2px),
+      radial-gradient(circle at 70% 20%, rgba(255,255,255,.4) 0, transparent 2px);
+    background-size: 200px 200px, 250px 250px, 180px 180px, 220px 220px;
+    pointer-events: none; z-index: 0; opacity: .8;
+  }
+  .container { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+  header { text-align: center; padding: 20px 0 10px; }
+  .crown { font-size: 48px; display: inline-block; animation: bounce 3s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
+  h1 {
+    font-family: 'Bagel Fat One', cursive; font-size: 42px; line-height: .95;
+    background: linear-gradient(135deg, var(--coral) 0%, var(--grape) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    letter-spacing: -1px; margin: 4px 0; text-shadow: 0 2px 0 rgba(255,255,255,.5);
+  }
+  .subtitle { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 16px; color: var(--grape); opacity: .8; }
+  .sisters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 16px; }
+  .sister {
+    background: white; border-radius: 24px; padding: 16px 12px; text-align: center;
+    box-shadow: 0 6px 0 rgba(91, 58, 142, .15), 0 12px 30px rgba(91, 58, 142, .1);
+    border: 3px solid white; cursor: pointer; transition: transform .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .sister.s1 { background: linear-gradient(135deg, #FFE4F1 0%, #FFD0E1 100%); }
+  .sister.s2 { background: linear-gradient(135deg, #E4F0FF 0%, #D4E5FF 100%); }
+  .sister.active { transform: translateY(-4px); border-color: var(--sunset); box-shadow: 0 10px 0 var(--coral), 0 16px 30px rgba(91, 58, 142, .2); }
+  .sister .avatar { font-size: 44px; line-height: 1; margin-bottom: 6px; }
+  .sister .name {
+    font-family: 'Bagel Fat One', cursive; font-size: 22px; color: var(--plum);
+    background: transparent; border: none; text-align: center; width: 100%;
+    outline: none; padding: 2px; border-radius: 6px;
+  }
+  .sister .name:focus { background: rgba(255,255,255,.7); }
+  .sister .points { font-family: 'Bagel Fat One', cursive; font-size: 28px; color: var(--coral); margin-top: 4px; line-height: 1; }
+  .sister .pts-label { font-size: 11px; color: var(--grape); opacity: .7; font-weight: 700; letter-spacing: 1px; }
+  .sister.s2 .points { color: var(--grape); }
+  .sister .today {
+    font-size: 11px; color: var(--grape); font-weight: 800;
+    margin-top: 4px; opacity: .85; letter-spacing: .3px;
+  }
+  .sister .today b { color: var(--coral); }
+  .sister.s2 .today b { color: var(--grape); }
+  .badge-row { display: flex; justify-content: center; gap: 2px; margin-top: 6px; min-height: 22px; flex-wrap: wrap; }
+  .badge-row span { font-size: 18px; }
+  .progress-wrap { background: white; border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 0 rgba(91, 58, 142, .1), 0 8px 20px rgba(91, 58, 142, .08); }
+  .progress-title { font-family: 'Bagel Fat One', cursive; font-size: 14px; color: var(--grape); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 22px; background: #FFF0E5; border-radius: 14px; overflow: hidden; border: 2px solid white; box-shadow: inset 0 2px 4px rgba(91, 58, 142, .1); }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--sunset), var(--coral), var(--pink), var(--lilac));
+    background-size: 200% 100%; border-radius: 12px;
+    transition: width .8s cubic-bezier(.34, 1.56, .64, 1);
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 200% 0; } }
+  .progress-text { text-align: center; font-size: 12px; color: var(--grape); margin-top: 6px; font-weight: 700; }
+  .section-header { font-family: 'Bagel Fat One', cursive; font-size: 18px; color: var(--plum); margin: 18px 4px 10px; display: flex; align-items: center; gap: 8px; }
+  .section-header .line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--coral), transparent); border-radius: 2px; }
+  .add-deed-btn {
+    background: linear-gradient(135deg, var(--lilac), var(--grape)); color: white; border: none;
+    border-radius: 14px; padding: 8px 14px; font-family: 'Bagel Fat One', cursive;
+    font-size: 12px; cursor: pointer; box-shadow: 0 3px 0 #3d2461; letter-spacing: .5px;
+  }
+  .add-deed-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3d2461; }
+  .category { background: white; border-radius: 22px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 4px 0 rgba(91, 58, 142, .08), 0 6px 16px rgba(91, 58, 142, .06); }
+  .cat-header { padding: 14px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .cat-icon { font-size: 26px; }
+  .cat-name { font-family: 'Bagel Fat One', cursive; font-size: 18px; color: var(--plum); flex: 1; }
+  .cat-arrow { font-size: 14px; color: var(--grape); transition: transform .3s; }
+  .category.open .cat-arrow { transform: rotate(180deg); }
+  .cat-deeds { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  .category.open .cat-deeds { max-height: 1500px; }
+  .deed { display: flex; align-items: center; padding: 12px 16px; border-top: 1px dashed rgba(91, 58, 142, .15); gap: 10px; }
+  .deed.custom { background: linear-gradient(90deg, rgba(200, 168, 233, .15), transparent); }
+  .deed-text { flex: 1; font-size: 14px; font-weight: 600; color: var(--plum); }
+  .custom-tag { font-size: 9px; background: var(--lilac); color: white; padding: 1px 6px; border-radius: 6px; margin-left: 6px; vertical-align: middle; font-weight: 800; letter-spacing: .5px; }
+  .deed-pts { font-family: 'Bagel Fat One', cursive; font-size: 14px; color: var(--coral); background: #FFF0E5; padding: 3px 10px; border-radius: 10px; min-width: 56px; text-align: center; }
+  .deed-btn {
+    background: linear-gradient(135deg, var(--sunset), var(--coral)); color: white; border: none;
+    border-radius: 12px; padding: 8px 14px; font-family: 'Bagel Fat One', cursive;
+    font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 #C44A3D;
+    transition: transform .1s, box-shadow .1s; letter-spacing: .5px;
+  }
+  .deed-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #C44A3D; }
+  .deed-delete { background: transparent; border: none; color: var(--grape); opacity: .4; font-size: 18px; cursor: pointer; padding: 4px 6px; line-height: 1; }
+  .deed-delete:hover { opacity: 1; color: var(--coral); }
+  .cat-tidy .cat-header { background: linear-gradient(90deg, #FFE4F1, transparent); }
+  .cat-kitchen .cat-header { background: linear-gradient(90deg, #FFEED9, transparent); }
+  .cat-heart .cat-header { background: linear-gradient(90deg, #FFD9D9, transparent); }
+  .cat-pet .cat-header { background: linear-gradient(90deg, #D9F5E6, transparent); }
+  .cat-epic .cat-header { background: linear-gradient(90deg, #E5DCFF, transparent); }
+  .cat-sparkle .cat-header { background: linear-gradient(90deg, #FFE9B5, transparent); }
+  .cat-custom .cat-header { background: linear-gradient(90deg, #E0D4FF, transparent); }
+  .badges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: white; padding: 16px; border-radius: 22px; box-shadow: 0 4px 0 rgba(91, 58, 142, .08), 0 6px 16px rgba(91, 58, 142, .06); }
+  .badge {
+    aspect-ratio: 1; background: #FFF0E5; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; text-align: center; padding: 4px;
+    opacity: .35; filter: grayscale(.7); transition: all .3s;
+  }
+  .badge.earned {
+    opacity: 1; filter: none;
+    background: linear-gradient(135deg, #FFF6E9, #FFE4F1);
+    box-shadow: 0 0 0 2px var(--sunset), 0 4px 12px rgba(255, 122, 107, .3);
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+  @keyframes badgePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .badge-icon { font-size: 28px; line-height: 1; }
+  .badge-name { font-size: 9px; font-weight: 800; color: var(--plum); line-height: 1.1; }
+  .badge-pts { font-size: 8px; color: var(--grape); font-weight: 700; }
+
+  /* JOURNAL */
+  .journal {
+    background: white; border-radius: 22px; padding: 16px;
+    box-shadow: 0 4px 0 rgba(91, 58, 142, .08), 0 6px 16px rgba(91, 58, 142, .06);
+  }
+  .journal-empty { text-align: center; color: var(--grape); opacity: .6; font-style: italic; padding: 20px 10px; font-family: 'Fraunces', serif; }
+  .journal-day {
+    font-family: 'Bagel Fat One', cursive; font-size: 13px; color: var(--grape);
+    margin: 14px 0 6px; padding-bottom: 4px;
+    border-bottom: 2px dashed rgba(91, 58, 142, .15);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .journal-day:first-child { margin-top: 0; }
+  .journal-day .day-totals { font-size: 11px; color: var(--coral); }
+  .journal-day .day-totals span { margin-left: 8px; }
+  .journal-entry {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 4px; font-size: 13px;
+  }
+  .journal-entry .who {
+    font-family: 'Bagel Fat One', cursive; font-size: 12px;
+    padding: 3px 8px; border-radius: 8px; min-width: 70px; text-align: center;
+  }
+  .journal-entry .who.s0 { background: #FFD0E1; color: var(--plum); }
+  .journal-entry .who.s1 { background: #D4E5FF; color: var(--plum); }
+  .journal-entry .what { flex: 1; color: var(--plum); font-weight: 600; }
+  .journal-entry .pts { font-family: 'Bagel Fat One', cursive; color: var(--coral); font-size: 12px; }
+  .journal-entry .time { font-size: 10px; color: var(--grape); opacity: .6; font-weight: 700; min-width: 48px; text-align: right; }
+  .journal-toggle {
+    text-align: center; margin-top: 12px;
+    font-family: 'Bagel Fat One', cursive; font-size: 12px;
+    color: var(--grape); cursor: pointer; padding: 6px;
+    border-radius: 8px;
+  }
+  .journal-toggle:hover { background: #FFF0E5; }
+
+  /* TOAST + CONFETTI + MODAL */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(120px);
+    background: white; border-radius: 20px; padding: 14px 22px;
+    box-shadow: 0 10px 30px rgba(91, 58, 142, .25); border: 3px solid var(--sunset);
+    font-family: 'Bagel Fat One', cursive; font-size: 16px; color: var(--plum);
+    text-align: center; z-index: 1000; max-width: 90vw;
+    transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast .pts-gain { color: var(--coral); font-size: 22px; display: block; }
+  .confetti { position: fixed; width: 12px; height: 12px; pointer-events: none; z-index: 999; animation: confettiFall 2s ease-out forwards; }
+  @keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(45, 27, 71, .7);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+    z-index: 2000; padding: 20px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: linear-gradient(160deg, #FFF6E9, #FFE4F1);
+    border-radius: 32px; padding: 28px 24px; text-align: center;
+    max-width: 360px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    animation: modalIn .5s cubic-bezier(.34, 1.56, .64, 1); border: 4px solid white;
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes modalIn { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal .big-icon { font-size: 80px; animation: spin 3s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .modal h2 { font-family: 'Bagel Fat One', cursive; font-size: 22px; color: var(--coral); margin: 12px 0 4px; }
+  .modal h3 { font-family: 'Bagel Fat One', cursive; font-size: 28px; color: var(--plum); margin-bottom: 12px; }
+  .modal p { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; color: var(--grape); margin-bottom: 20px; line-height: 1.4; }
+  .modal-btn {
+    background: linear-gradient(135deg, var(--sunset), var(--coral)); color: white; border: none;
+    padding: 14px 32px; border-radius: 16px; font-family: 'Bagel Fat One', cursive;
+    font-size: 18px; cursor: pointer; box-shadow: 0 4px 0 #C44A3D; letter-spacing: 1px;
+  }
+  .modal-btn.secondary { background: white; color: var(--grape); box-shadow: 0 4px 0 var(--lilac); border: 2px solid var(--lilac); }
+  .form-row { text-align: left; margin-bottom: 14px; }
+  .form-row label { display: block; font-family: 'Bagel Fat One', cursive; font-size: 12px; color: var(--grape); margin-bottom: 6px; letter-spacing: .5px; }
+  .form-row input, .form-row select {
+    width: 100%; padding: 12px 14px; border: 2px solid var(--lilac); border-radius: 12px;
+    background: white; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
+    color: var(--plum); outline: none;
+  }
+  .form-row input:focus, .form-row select:focus { border-color: var(--coral); }
+  .form-grownup-note { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--grape); opacity: .75; margin-bottom: 16px; }
+  .form-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .form-actions .modal-btn { flex: 1; padding: 12px 16px; font-size: 15px; }
+  .pts-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pts-chip {
+    background: white; border: 2px solid var(--lilac); color: var(--grape);
+    padding: 4px 10px; border-radius: 10px; font-family: 'Bagel Fat One', cursive;
+    font-size: 12px; cursor: pointer;
+  }
+  .pts-chip:hover { background: var(--lilac); color: white; }
+  .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 24px 0 12px; }
+  .control-btn {
+    background: white; border: 2px solid var(--lilac); color: var(--grape);
+    padding: 8px 14px; border-radius: 12px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .control-btn:hover { background: var(--lilac); color: white; }
+  .footer-note { text-align: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--grape); opacity: .7; margin-top: 20px; padding: 0 20px; }
+  .tip { background: rgba(255,255,255,.6); border: 2px dashed var(--lilac); border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: var(--grape); font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="crown">👑</div>
+    <h1>SISTER QUEST</h1>
+    <div class="subtitle">~ Road to One Million Points ~</div>
+  </header>
+
+  <div class="tip">👆 Tap a sister to choose her, then tap deeds to add points!</div>
+
+  <div class="sisters">
+    <div class="sister s1 active" onclick="selectSister(0)">
+      <div class="avatar">🦄</div>
+      <input class="name" value="Sister 1" maxlength="14" onclick="event.stopPropagation()" onchange="saveNames()">
+      <div class="points" id="pts-0">0</div>
+      <div class="pts-label">SPARKLE PTS</div>
+      <div class="today" id="today-0">Today: <b>+0</b></div>
+      <div class="badge-row" id="badges-0"></div>
+    </div>
+    <div class="sister s2" onclick="selectSister(1)">
+      <div class="avatar">🌈</div>
+      <input class="name" value="Sister 2" maxlength="14" onclick="event.stopPropagation()" onchange="saveNames()">
+      <div class="points" id="pts-1">0</div>
+      <div class="pts-label">SPARKLE PTS</div>
+      <div class="today" id="today-1">Today: <b>+0</b></div>
+      <div class="badge-row" id="badges-1"></div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-title">
+      <span id="active-name">Sister 1's Quest</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+    <div class="progress-text">🎯 Goal: 1,000,000 points</div>
+  </div>
+
+  <div class="section-header">
+    <span>📜 Choose a Good Deed</span>
+    <span class="line"></span>
+    <button class="add-deed-btn" onclick="openAddDeed()">+ ADD DEED</button>
+  </div>
+  <div id="categories"></div>
+
+  <div class="section-header">
+    <span>🏅 Power-Up Badges</span>
+    <span class="line"></span>
+  </div>
+  <div class="badges-grid" id="badges-grid"></div>
+
+  <div class="section-header">
+    <span>📖 Quest Journal</span>
+    <span class="line"></span>
+  </div>
+  <div class="journal" id="journal"></div>
+
+  <div class="controls">
+    <button class="control-btn" onclick="undoLast()">↶ Undo Last</button>
+    <button class="control-btn" onclick="exportData()">💾 Backup</button>
+    <button class="control-btn" onclick="document.getElementById('import-file').click()">📂 Restore</button>
+    <button class="control-btn" onclick="resetAll()">🔄 Reset All</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+  <div class="footer-note">"Every kind deed plants a sparkle. Together you grow a galaxy." ✨</div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="pts-gain" id="toast-pts">+25</span>
+  <span id="toast-msg">You're a star! ⭐</span>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="big-icon" id="modal-icon">✨</div>
+    <h2>BADGE UNLOCKED!</h2>
+    <h3 id="modal-title">First Sparkle</h3>
+    <p id="modal-msg">Your first 250 points!</p>
+    <button class="modal-btn" onclick="closeModal()">YAY! 🎉</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="add-modal-bg" onclick="closeAddDeed()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h2 style="margin-top: 0;">✏️ Create a Deed</h2>
+    <p class="form-grownup-note">For grownups: add any task you want to track and pick its point value.</p>
+    <div class="form-row">
+      <label>What's the deed?</label>
+      <input id="new-deed-name" type="text" placeholder="e.g. Practice piano for 20 min" maxlength="60">
+    </div>
+    <div class="form-row">
+      <label>Points to award</label>
+      <input id="new-deed-pts" type="number" placeholder="100" min="1" max="100000">
+      <div class="pts-suggestions">
+        <span class="pts-chip" onclick="setPts(25)">25</span>
+        <span class="pts-chip" onclick="setPts(50)">50</span>
+        <span class="pts-chip" onclick="setPts(100)">100</span>
+        <span class="pts-chip" onclick="setPts(250)">250</span>
+        <span class="pts-chip" onclick="setPts(500)">500</span>
+        <span class="pts-chip" onclick="setPts(1000)">1000</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Which category?</label>
+      <select id="new-deed-cat"></select>
+    </div>
+    <div class="form-actions">
+      <button class="modal-btn secondary" onclick="closeAddDeed()">CANCEL</button>
+      <button class="modal-btn" onclick="saveNewDeed()">ADD IT ✨</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CATEGORIES = [
+    { id: 'tidy', name: 'Tidy Tasks', icon: '🧺', cls: 'cat-tidy', deeds: [
+      { name: 'Make your bed', pts: 25 },
+      { name: 'Put away toys / clothes', pts: 25 },
+      { name: 'Tidy a shared space', pts: 50 },
+      { name: 'Clean your whole room', pts: 100 }
+    ]},
+    { id: 'kitchen', name: 'Kitchen Quest', icon: '🥞', cls: 'cat-kitchen', deeds: [
+      { name: 'Set the table', pts: 25 },
+      { name: 'Clear your dishes', pts: 25 },
+      { name: 'Help with dishes', pts: 50 },
+      { name: 'Help cook or bake', pts: 100 }
+    ]},
+    { id: 'heart', name: 'Heart Helpers', icon: '💖', cls: 'cat-heart', deeds: [
+      { name: 'Say something kind to your sister', pts: 50 },
+      { name: 'Help your sister without being asked', pts: 100 },
+      { name: 'Share something special', pts: 75 },
+      { name: 'Apologize when you should', pts: 100 }
+    ]},
+    { id: 'pet', name: 'Pet & Plant Patrol', icon: '🐾', cls: 'cat-pet', deeds: [
+      { name: 'Feed a pet', pts: 25 },
+      { name: 'Play with / walk a pet', pts: 50 },
+      { name: 'Water the plants', pts: 25 }
+    ]},
+    { id: 'epic', name: 'Epic Quests', icon: '⚡', cls: 'cat-epic', deeds: [
+      { name: 'Help fold or sort laundry', pts: 100 },
+      { name: 'Vacuum or sweep a room', pts: 150 },
+      { name: 'Take out the trash', pts: 50 },
+      { name: 'Help a family member with something big', pts: 200 }
+    ]},
+    { id: 'sparkle', name: 'Surprise Sparkle ✨', icon: '🌟', cls: 'cat-sparkle', deeds: [
+      { name: 'Random act of kindness (grownup spotted!)', pts: 250 },
+      { name: 'Surprise good deed nobody asked for', pts: 500 },
+      { name: 'Sister Sync: do a deed together', pts: 300 },
+      { name: 'Mystery Bonus 🎁 (grownup grants)', pts: 1000 }
+    ]},
+    { id: 'custom', name: 'Grownup Specials', icon: '🪄', cls: 'cat-custom', deeds: [] }
+  ];
+
+  const BADGES = [
+    { pts: 250,    icon: '✨', name: 'First Sparkle',    msg: "Your first 250! You're officially questing! 💖" },
+    { pts: 1000,   icon: '🌱', name: 'Kindness Bloomer', msg: "1,000 points! Your kindness is growing! 🌷" },
+    { pts: 2500,   icon: '🌟', name: 'Rising Star',      msg: "Look at you shine! 2,500 points strong! ⭐" },
+    { pts: 5000,   icon: '🦋', name: 'Butterfly Badge',  msg: "5,000! You're transforming into something magical! 🦋" },
+    { pts: 10000,  icon: '🌈', name: 'Rainbow Champ',    msg: "10,000 points! You've made colors brighter! 🌈" },
+    { pts: 25000,  icon: '🦄', name: 'Unicorn Unlocked', msg: "25,000! Officially mythical-level kind! 🦄" },
+    { pts: 50000,  icon: '👑', name: 'Castle Crown',     msg: "Halfway to 100K! You rule this kingdom! 🏰" },
+    { pts: 100000, icon: '🌙', name: 'Moonbeam Master',  msg: "100,000! You're glowing all the way to the moon! 🌙" },
+    { pts: 250000, icon: '🌌', name: 'Galaxy Guide',     msg: "A QUARTER MILLION! You're charting the stars! 🌌" },
+    { pts: 500000, icon: '💎', name: 'Diamond Heart',    msg: "HALF A MILLION! Your heart is pure diamond! 💎" },
+    { pts: 750000, icon: '🔥', name: 'Phoenix Flame',    msg: "750,000! You're absolutely UNSTOPPABLE! 🔥" },
+    { pts: 1000000,icon: '🏆', name: 'LEGEND',           msg: "ONE MILLION POINTS!!! YOU ARE A LEGENDARY SISTER! 🏆👑✨🎉" }
+  ];
+
+  const ENCOURAGEMENTS = [
+    "You're a star! ⭐", "Your kindness is glowing!", "Sparkle level: rising! ✨",
+    "That was so thoughtful!", "Amazing! Keep going! 💖", "You're a kindness champion!",
+    "Look at you shine!", "Good deed unlocked! 🔓", "Your sister is lucky! 💕",
+    "Wow wow WOW! 🌟", "That was magical! 🪄", "You're growing your sparkle! 🌱"
+  ];
+
+  let state = {
+    sisters: [
+      { name: 'Sister 1', points: 0, badges: [] },
+      { name: 'Sister 2', points: 0, badges: [] }
+    ],
+    active: 0,
+    history: [], // { sister, pts, deed, ts }
+    customDeeds: {},
+    showAllJournal: false
+  };
+  const STORAGE_KEY = 'sister-quest-v3';
+
+  // ===== STORAGE (localStorage = works anywhere it's deployed) =====
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) { console.warn('save failed', e); }
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const loaded = JSON.parse(raw);
+        Object.assign(state, loaded);
+        if (!state.customDeeds) state.customDeeds = {};
+        if (!state.history) state.history = [];
+        // backfill timestamps for any old entries that lack them
+        state.history.forEach(h => { if (!h.ts) h.ts = Date.now(); });
+      }
+    } catch(e) { console.warn('load failed', e); }
+    renderCategories();
+    render();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  }
+
+  // ===== DATE HELPERS =====
+  function startOfDay(ts) { const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+  function todayKey() { return startOfDay(Date.now()); }
+  function dayLabel(ts) {
+    const today = startOfDay(Date.now());
+    const day = startOfDay(ts);
+    const diff = Math.round((today - day) / 86400000);
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Yesterday';
+    if (diff < 7) {
+      return new Date(ts).toLocaleDateString(undefined, { weekday: 'long' });
+    }
+    return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function timeLabel(ts) {
+    return new Date(ts).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  }
+
+  // ===== RENDER =====
+  function render() {
+    document.querySelectorAll('.sister .name').forEach((el, i) => el.value = state.sisters[i].name);
+    document.querySelectorAll('.sister').forEach((el, i) => el.classList.toggle('active', i === state.active));
+    state.sisters.forEach((s, i) => {
+      document.getElementById('pts-' + i).textContent = s.points.toLocaleString();
+      const todayPts = state.history
+        .filter(h => h.sister === i && startOfDay(h.ts) === todayKey() && h.pts > 0)
+        .reduce((sum, h) => sum + h.pts, 0);
+      document.getElementById('today-' + i).innerHTML = 'Today: <b>+' + todayPts.toLocaleString() + '</b>';
+    });
+    const active = state.sisters[state.active];
+    const pct = Math.min(100, (active.points / 1000000) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct.toFixed(pct < 1 ? 2 : pct < 10 ? 1 : 0) + '%';
+    document.getElementById('active-name').textContent = active.name + "'s Quest";
+    state.sisters.forEach((s, i) => {
+      document.getElementById('badges-' + i).innerHTML = s.badges.map(idx => `<span>${BADGES[idx].icon}</span>`).join('');
+    });
+    renderBadgesGrid();
+    renderJournal();
+  }
+
+  function renderCategories() {
+    const wrap = document.getElementById('categories');
+    const openIds = new Set(Array.from(document.querySelectorAll('.category.open')).map(el => el.dataset.catid));
+    if (openIds.size === 0) openIds.add('tidy');
+    wrap.innerHTML = CATEGORIES.map(cat => {
+      const customForCat = state.customDeeds[cat.id] || [];
+      const allDeeds = [
+        ...cat.deeds.map(d => ({ ...d, custom: false })),
+        ...customForCat.map(d => ({ ...d, custom: true }))
+      ];
+      if (cat.id === 'custom' && customForCat.length === 0) return '';
+      const isOpen = openIds.has(cat.id);
+      return `
+      <div class="category ${cat.cls} ${isOpen ? 'open' : ''}" data-catid="${cat.id}">
+        <div class="cat-header" onclick="toggleCat('${cat.id}')">
+          <div class="cat-icon">${cat.icon}</div>
+          <div class="cat-name">${escapeHtml(cat.name)}</div>
+          <div class="cat-arrow">▼</div>
+        </div>
+        <div class="cat-deeds">
+          ${allDeeds.map(d => `
+            <div class="deed ${d.custom ? 'custom' : ''}">
+              <div class="deed-text">${escapeHtml(d.name)}${d.custom ? '<span class="custom-tag">CUSTOM</span>' : ''}</div>
+              <div class="deed-pts">+${d.pts}</div>
+              <button class="deed-btn" data-name="${escapeHtml(d.name)}" data-pts="${d.pts}" onclick="addDeedFromBtn(this)">DO IT!</button>
+              ${d.custom ? `<button class="deed-delete" onclick="deleteCustomDeed('${cat.id}', '${d.id}')" title="Delete">✕</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderBadgesGrid() {
+    const grid = document.getElementById('badges-grid');
+    const active = state.sisters[state.active];
+    grid.innerHTML = BADGES.map((b, i) => {
+      const earned = active.badges.includes(i);
+      const ptsLabel = b.pts >= 1000000 ? '1M' : b.pts >= 1000 ? (b.pts/1000) + 'K' : b.pts;
+      return `<div class="badge ${earned ? 'earned' : ''}">
+        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-pts">${ptsLabel}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderJournal() {
+    const j = document.getElementById('journal');
+    const entries = state.history.filter(h => h.pts > 0); // hide undos
+    if (entries.length === 0) {
+      j.innerHTML = '<div class="journal-empty">No deeds yet — let the questing begin! ✨</div>';
+      return;
+    }
+    // sort newest first
+    const sorted = [...entries].sort((a, b) => b.ts - a.ts);
+    const limit = state.showAllJournal ? sorted.length : 15;
+    const shown = sorted.slice(0, limit);
+    // group by day
+    const groups = {};
+    shown.forEach(e => {
+      const k = startOfDay(e.ts);
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(e);
+    });
+    const dayKeys = Object.keys(groups).map(Number).sort((a,b) => b - a);
+    let html = '';
+    dayKeys.forEach(k => {
+      const dayEntries = groups[k];
+      // calc per-sister day totals (across ALL history for that day, not just shown)
+      const allDayEntries = entries.filter(e => startOfDay(e.ts) === k);
+      const s0 = allDayEntries.filter(e => e.sister === 0).reduce((s, e) => s + e.pts, 0);
+      const s1 = allDayEntries.filter(e => e.sister === 1).reduce((s, e) => s + e.pts, 0);
+      html += `<div class="journal-day">
+        <span>${dayLabel(k)}</span>
+        <span class="day-totals">
+          ${s0 > 0 ? `<span>${escapeHtml(state.sisters[0].name)}: +${s0.toLocaleString()}</span>` : ''}
+          ${s1 > 0 ? `<span>${escapeHtml(state.sisters[1].name)}: +${s1.toLocaleString()}</span>` : ''}
+        </span>
+      </div>`;
+      dayEntries.forEach(e => {
+        const whoName = escapeHtml(state.sisters[e.sister].name);
+        html += `<div class="journal-entry">
+          <span class="who s${e.sister}">${whoName}</span>
+          <span class="what">${escapeHtml(e.deed)}</span>
+          <span class="pts">+${e.pts}</span>
+          <span class="time">${timeLabel(e.ts)}</span>
+        </div>`;
+      });
+    });
+    if (sorted.length > 15) {
+      html += `<div class="journal-toggle" onclick="toggleJournal()">${state.showAllJournal ? '▲ Show less' : '▼ Show all (' + sorted.length + ')'}</div>`;
+    }
+    j.innerHTML = html;
+  }
+
+  function toggleJournal() {
+    state.showAllJournal = !state.showAllJournal;
+    renderJournal();
+  }
+
+  // ===== ACTIONS =====
+  function selectSister(i) { state.active = i; render(); }
+  function toggleCat(id) { const el = document.querySelector(`[data-catid="${id}"]`); if (el) el.classList.toggle('open'); }
+
+  function saveNames() {
+    document.querySelectorAll('.sister .name').forEach((el, i) => {
+      state.sisters[i].name = el.value || ('Sister ' + (i+1));
+    });
+    document.getElementById('active-name').textContent = state.sisters[state.active].name + "'s Quest";
+    renderJournal();
+    saveState();
+  }
+
+  function addDeedFromBtn(btn) {
+    addDeed(btn.getAttribute('data-name'), parseInt(btn.getAttribute('data-pts'), 10));
+  }
+
+  function addDeed(name, pts) {
+    const sister = state.sisters[state.active];
+    const before = sister.points;
+    sister.points = Math.min(1000000, sister.points + pts);
+    state.history.push({ sister: state.active, pts, deed: name, ts: Date.now() });
+    if (state.history.length > 500) state.history.shift();
+
+    showToast('+' + pts, ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)]);
+    confettiBurst(pts >= 200 ? 30 : 12);
+
+    const newBadges = [];
+    BADGES.forEach((b, i) => {
+      if (sister.points >= b.pts && before < b.pts && !sister.badges.includes(i)) {
+        sister.badges.push(i);
+        newBadges.push(i);
+      }
+    });
+    render();
+    saveState();
+    if (newBadges.length > 0) setTimeout(() => showBadgeModal(newBadges[0]), 600);
+  }
+
+  function showToast(pts, msg) {
+    document.getElementById('toast-pts').textContent = pts;
+    document.getElementById('toast-msg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function showBadgeModal(idx) {
+    const b = BADGES[idx];
+    document.getElementById('modal-icon').textContent = b.icon;
+    document.getElementById('modal-title').textContent = b.name;
+    document.getElementById('modal-msg').textContent = b.msg;
+    document.getElementById('modal-bg').classList.add('show');
+    confettiBurst(60);
+  }
+  function closeModal() { document.getElementById('modal-bg').classList.remove('show'); }
+
+  function confettiBurst(count) {
+    const colors = ['#FF7A6B', '#FFC857', '#C8A8E9', '#FF9EC3', '#9BE0C0', '#A8D8FF'];
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.top = '-20px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+      c.style.animationDelay = (Math.random() * .4) + 's';
+      c.style.animationDuration = (1.5 + Math.random()) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2500);
+    }
+  }
+
+  function undoLast() {
+    // find the last positive entry (a real deed, not an undo marker)
+    let lastIdx = -1;
+    for (let i = state.history.length - 1; i >= 0; i--) {
+      if (state.history[i].pts > 0) { lastIdx = i; break; }
+    }
+    if (lastIdx === -1) return;
+    const last = state.history[lastIdx];
+    state.history.splice(lastIdx, 1);
+    const sister = state.sisters[last.sister];
+    sister.points = Math.max(0, sister.points - last.pts);
+    sister.badges = sister.badges.filter(idx => sister.points >= BADGES[idx].pts);
+    showToast('-' + last.pts, 'Undone: ' + last.deed);
+    render();
+    saveState();
+  }
+
+  function resetAll() {
+    if (!confirm('Reset both sisters to 0 points, clear all badges, and erase the journal? (Custom deeds will be kept.)')) return;
+    state.sisters[0].points = 0; state.sisters[0].badges = [];
+    state.sisters[1].points = 0; state.sisters[1].badges = [];
+    state.history = [];
+    render();
+    saveState();
+  }
+
+  // ===== EXPORT / IMPORT =====
+  function exportData() {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const date = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'sister-quest-backup-' + date + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('💾', 'Backup saved!');
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (!confirm('This will REPLACE the current data with the backup file. Continue?')) {
+      event.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const loaded = JSON.parse(e.target.result);
+        if (!loaded.sisters || !Array.isArray(loaded.sisters)) throw new Error('not a valid backup');
+        Object.assign(state, loaded);
+        if (!state.customDeeds) state.customDeeds = {};
+        if (!state.history) state.history = [];
+        renderCategories();
+        render();
+        saveState();
+        showToast('📂', 'Backup restored!');
+      } catch (err) {
+        alert('Hmm, that file doesn\'t look like a Sister Quest backup. (' + err.message + ')');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  // ===== ADD CUSTOM DEED =====
+  function openAddDeed() {
+    const sel = document.getElementById('new-deed-cat');
+    sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+    sel.value = 'custom';
+    document.getElementById('new-deed-name').value = '';
+    document.getElementById('new-deed-pts').value = '';
+    document.getElementById('add-modal-bg').classList.add('show');
+    setTimeout(() => document.getElementById('new-deed-name').focus(), 100);
+  }
+  function closeAddDeed() { document.getElementById('add-modal-bg').classList.remove('show'); }
+  function setPts(n) { document.getElementById('new-deed-pts').value = n; }
+
+  function saveNewDeed() {
+    const name = document.getElementById('new-deed-name').value.trim();
+    const pts = parseInt(document.getElementById('new-deed-pts').value, 10);
+    const catId = document.getElementById('new-deed-cat').value;
+    if (!name) { alert('Give the deed a name!'); return; }
+    if (!pts || pts < 1) { alert('Pick a point value (1 or more)!'); return; }
+    if (!state.customDeeds[catId]) state.customDeeds[catId] = [];
+    state.customDeeds[catId].push({
+      id: 'd' + Date.now() + Math.floor(Math.random() * 1000),
+      name, pts
+    });
+    closeAddDeed();
+    renderCategories();
+    const catEl = document.querySelector(`[data-catid="${catId}"]`);
+    if (catEl) catEl.classList.add('open');
+    saveState();
+    showToast('✨ Added!', '"' + name + '" is in the list');
+  }
+
+  function deleteCustomDeed(catId, deedId) {
+    if (!confirm('Remove this custom deed? (Already-earned points stay.)')) return;
+    if (!state.customDeeds[catId]) return;
+    state.customDeeds[catId] = state.customDeeds[catId].filter(d => d.id !== deedId);
+    renderCategories();
+    saveState();
+  }
+
+  // re-render the journal once a minute so "Today / Yesterday" stays correct around midnight
+  setInterval(() => { renderJournal(); render(); }, 60000);
+
+  loadState();
+</script>
+</body>
+</html>
